@@ -102,19 +102,29 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.05}
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>
           Location</a>
       </div>
-      <svg class="charminar" viewBox="0 0 300 330" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" role="img" aria-label="Charminar, Hyderabad">
-        <g fill="currentColor" fill-opacity=".14"><rect x="58" y="150" width="184" height="150"/><rect x="36" y="70" width="30" height="230"/><rect x="234" y="70" width="30" height="230"/></g>
-        <path d="M30 300h240M20 318h260M30 300v18M270 300v18"/>
-        <path d="M58 150h184v150H58z"/>
-        <path d="M108 300v-70c0-32 20-52 42-66 22 14 42 34 42 66v70" fill="currentColor" fill-opacity=".25"/>
-        <path d="M124 300v-58c0-20 12-34 26-43 14 9 26 23 26 43v58"/>
-        <path d="M58 176h184M58 168h184"/>
+      <svg class="charminar" viewBox="0 0 320 360" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Charminar, Hyderabad: a square monument with four minarets and great open arches">
+        <!-- back minarets -->
+        <g opacity=".55">
+          <g id="mBackL"></g><g id="mBackR"></g>
+        </g>
+        <!-- upper gallery and parapet -->
+        <rect x="67" y="145" width="186" height="33" fill="currentColor" fill-opacity=".14"/>
         <g id="gal"></g>
-        <path d="M36 70h30v230H36zM234 70h30v230H234z"/>
-        <path d="M30 120h42v8H30zM228 120h42v8h-42zM30 190h42v8H30zM228 190h42v8h-42zM32 250h38v7H32zM230 250h38v7h-38z" fill="currentColor"/>
-        <path d="M51 70c-16-4-17-24 0-36 17 12 16 32 0 36zM249 70c-16-4-17-24 0-36 17 12 16 32 0 36z" fill="currentColor" fill-opacity=".35"/>
-        <path d="M51 34V16M249 34V16"/>
-        <circle cx="51" cy="13" r="3" fill="currentColor"/><circle cx="249" cy="13" r="3" fill="currentColor"/>
+        <g id="merl" fill="currentColor"></g>
+        <!-- main body -->
+        <rect x="67" y="178" width="186" height="152" fill="currentColor" fill-opacity=".14"/>
+        <path d="M67 186h186"/>
+        <!-- great arch: outer frame, open passage, far arch seen through it -->
+        <path d="M96 330V258c0-36 34-60 64-74 30 14 64 38 64 74v72"/>
+        <path d="M108 330v-68c0-32 27-55 52-68 25 13 52 36 52 68v68z" style="fill:var(--sun)"/>
+        <path d="M132 330v-48c0-21 15-35 28-42 13 7 28 21 28 42v48" fill="currentColor" fill-opacity=".1" opacity=".55"/>
+        <path d="M108 330h104" opacity=".5"/>
+        <circle cx="82" cy="212" r="7"/><circle cx="82" cy="212" r="2.5" fill="currentColor"/>
+        <circle cx="238" cy="212" r="7"/><circle cx="238" cy="212" r="2.5" fill="currentColor"/>
+        <!-- front minarets -->
+        <g id="mFrontL"></g><g id="mFrontR"></g>
+        <!-- plinth and steps -->
+        <path d="M24 330h272v10H24zM12 350h296M24 340l-8 10M296 340l8 10"/>
       </svg>
     </div>
   </section>
@@ -167,10 +177,29 @@ const side = id => {
 };
 side("sideL"); side("sideR");
 
-/* Charminar upper gallery arches */
-let gal = "";
-for (let i = 0; i < 8; i++) { const x = 64 + i * 22.5; gal += `<path d="M${x} 162v-6c0-5 4-8 8.5-10 4.5 2 8.5 5 8.5 10v6"/>`; }
-document.getElementById("gal").innerHTML = gal;
+/* Charminar: minarets, gallery arches, parapet */
+const minaret = (cx, top, base, w, rings) => {
+  const x = cx - w / 2, u = w * .72, ux = cx - u / 2, dTop = top - w * 1.15;
+  let g = `<path d="M${x} ${base}V${top + w * 1.2}h${w}V${base}" fill="currentColor" fill-opacity=".18"/>`;
+  g += `<path d="M${cx} ${base - 4}V${top + w * 1.3}" opacity=".35"/>`;
+  rings.forEach(y => g += `<rect x="${x - w * .22}" y="${y}" width="${w * 1.44}" height="${w * .28}" rx="1.5" fill="currentColor"/>`
+    + `<path d="M${x} ${y - w * .55}h${w}" opacity=".5"/>`);
+  g += `<path d="M${ux} ${top + w * 1.2}V${top + w * .25}h${u}V${top + w * 1.2}" fill="currentColor" fill-opacity=".18"/>`;
+  g += `<path d="M${cx - u * .2} ${top + w * 1.05}v-${w * .4}a${u * .2} ${u * .2} 0 0 1 ${u * .4} 0v${w * .4}" />`;
+  g += `<rect x="${ux - w * .12}" y="${top + w * .1}" width="${u + w * .24}" height="${w * .18}" fill="currentColor"/>`;
+  g += `<path d="M${cx - w * .5} ${top + w * .1}c${-w * .1} ${-w * .55} ${w * .2} ${-w * .85} ${w * .5} ${-w * 1.25}c${w * .3} ${w * .4} ${w * .6} ${w * .7} ${w * .5} ${w * 1.25}z" fill="currentColor" fill-opacity=".35"/>`;
+  g += `<path d="M${cx} ${dTop + 1}v-${w * .45}"/><circle cx="${cx}" cy="${dTop - w * .5}" r="${w * .1}" fill="currentColor"/>`;
+  return g;
+};
+const put = (id, html) => document.getElementById(id).innerHTML = html;
+put("mBackL", minaret(100, 62, 146, 18, [104]));
+put("mBackR", minaret(220, 62, 146, 18, [104]));
+put("mFrontL", minaret(52, 48, 330, 30, [100, 150, 200]));
+put("mFrontR", minaret(268, 48, 330, 30, [100, 150, 200]));
+let gal = "", merl = "";
+for (let i = 0; i < 9; i++) { const x = 70 + i * 20; gal += `<path d="M${x + 2} 176v-14c0-5 4-8 8-10 4 2 8 5 8 10v14"/>`; }
+for (let i = 0; i < 16; i++) merl += `<rect x="${69 + i * 11.6}" y="139" width="6" height="6"/>`;
+put("gal", gal); put("merl", merl);
 }
 </script>
 </body>
