@@ -53,17 +53,17 @@ h1,h2,h3{margin:0;font-weight:600;line-height:1.05}
 .venue .k{font-style:italic;font-size:21px;opacity:.85}
 .venue h2{font-size:clamp(40px,6vw,58px);margin:8px 0 10px}
 .venue p{font-size:22px;margin:0}
-.venue .btn.main{background:var(--maroon);color:#fff1da;box-shadow:0 6px 0 var(--maroon2);margin:0}
+.venue .btn.main{background:var(--maroon);color:#fff1da;box-shadow:0 6px 0 var(--maroon2);margin-top:26px}
 .venue .btn.main:hover{background:#86182a}
 .venue .btn:focus-visible{outline-color:var(--maroon2)}
 .charminar{width:100%;max-width:340px;justify-self:center;color:light-dark(var(--maroon),var(--gold))}
 @media(max-width:700px){.vgrid{grid-template-columns:1fr;text-align:center}.charminar{max-width:220px;order:-1}}
 
-footer{background:var(--maroon2);color:#f3dcc0;text-align:center}
+.love{background:var(--maroon2);color:#f3dcc0;text-align:center}
 .lotus{width:84px;height:auto;margin:0 auto 10px;display:block;color:var(--gold)}
-footer .k{font-family:"Great Vibes",cursive;font-size:clamp(42px,7vw,58px);color:var(--gold);line-height:1}
-footer .fam{font-size:clamp(23px,3vw,28px);font-weight:600;margin:14px 0 0;line-height:1.5;color:#fff1da}
-footer small{display:block;margin-top:24px;font-size:16px;opacity:.75;font-style:italic}
+.love .k{font-family:"Great Vibes",cursive;font-size:clamp(42px,7vw,58px);color:var(--gold);line-height:1}
+.love .fam{font-size:clamp(23px,3vw,28px);font-weight:600;margin:14px 0 0;line-height:1.5;color:#fff1da}
+.love small{display:block;margin-top:24px;font-size:16px;opacity:.75;font-style:italic}
 </style>
 </head>
 <body>
@@ -79,19 +79,30 @@ footer small{display:block;margin-top:24px;font-size:16px;opacity:.75;font-style
     <h1 class="names">Pranav Sai<span>&amp;</span>Varshita</h1>
     <div class="date">On Wednesday, 6<sup>th</sup> January 2027</div>
     <p class="time">7 PM onwards<i>Dinner follows</i></p>
-    <a class="btn main map" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>
-      Location</a>
   </div>
 </header>
 
 <main>
+  <section class="band love">
+    <svg class="lotus" viewBox="0 0 100 50" fill="currentColor" aria-hidden="true">
+      <path d="M50 4c9 10 10 26 0 40-10-14-9-30 0-40z"/>
+      <path d="M50 44C40 36 30 26 24 12c12 2 22 12 26 32zM50 44c10-8 20-18 26-32-12 2-22 12-26 32z" opacity=".8"/>
+      <path d="M50 46C36 42 20 34 6 24c16-2 32 6 44 22zm0 0c14-4 30-12 44-22-16-2-32 6-44 22z" opacity=".6"/>
+    </svg>
+    <div class="k">With love</div>
+    <p class="fam">Kavitha &amp; Suresh Itapu<br>Kundana &amp; Krishna MV</p>
+    <small>Your presence is our blessing</small>
+  </section>
+
   <section class="band venue" id="venue">
     <div class="wrap vgrid">
       <div>
         <div class="k">Venue</div>
         <h2>Neeva Convention by JPL</h2>
         <p>Aziznagar, Hyderabad</p>
+        <a class="btn main map" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>
+          Location</a>
       </div>
       <svg class="charminar" viewBox="0 0 300 330" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" role="img" aria-label="Charminar, Hyderabad">
         <g fill="currentColor" fill-opacity=".14"><rect x="58" y="150" width="184" height="150"/><rect x="36" y="70" width="30" height="230"/><rect x="234" y="70" width="30" height="230"/></g>
@@ -111,16 +122,6 @@ footer small{display:block;margin-top:24px;font-size:16px;opacity:.75;font-style
   </section>
 </main>
 
-<footer class="band">
-  <svg class="lotus" viewBox="0 0 100 50" fill="currentColor" aria-hidden="true">
-    <path d="M50 4c9 10 10 26 0 40-10-14-9-30 0-40z"/>
-    <path d="M50 44C40 36 30 26 24 12c12 2 22 12 26 32zM50 44c10-8 20-18 26-32-12 2-22 12-26 32z" opacity=".8"/>
-    <path d="M50 46C36 42 20 34 6 24c16-2 32 6 44 22zm0 0c14-4 30-12 44-22-16-2-32 6-44 22z" opacity=".6"/>
-  </svg>
-  <div class="k">With love</div>
-  <p class="fam">Kavitha &amp; Suresh Itapu<br>Kundana &amp; Krishna MV</p>
-  <small>Your presence is our blessing</small>
-</footer>
 
 <script>
 {
